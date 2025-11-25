@@ -1,0 +1,4 @@
+﻿<div class="game-controls">
+    <button *ngIf="!gameStarted" (click)="startGame()">New Game</button>
+    <button *ngIf="gameStarted && gamePhase === 'setup'" (click)="completeSetup()">Done Placing Ships</button>
+</div>

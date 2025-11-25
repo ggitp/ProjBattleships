@@ -1,0 +1,24 @@
+.NET 6/7+ SDK
+
+Node.js + npm
+
+SQL Server LocalDB
+
+tutorial:
+
+inside the backend folder (BattleShipGame/BattleShipGame) :
+open powershell in this folder and run "dotnet ef database update"
+if dotnet ef is missing then install using this command "dotnet tool install --global dotnet-ef"
+
+inside the client folder (BattleShipGame/BattleShipGame/ClientApp) :
+open powershell in this folder and run "npm install" to install the dependencies
+
+inside the backend folder (BattleShipGame/BattleShipGame) :
+run "dotnet run" - starts the api on http://localhost:5133/ https://localhost:7120/
+
+inside the client folder (BattleShipGame/BattleShipGame/ClientApp) :
+run "npm start" - starts the frontend on http://localhost:4200
+open chrome with url http://localhost:4200
+
+
+מגישים : גאורגי ציאוננקו ואורי אוחיון

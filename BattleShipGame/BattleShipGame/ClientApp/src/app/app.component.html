@@ -1,0 +1,26 @@
+﻿<app-game-control *ngIf="!gameService.currentGameValue"
+                  (start)="onGameStart()"
+                  (replay)="onReplayLastGame()">
+</app-game-control>
+
+<div class="game-screen" *ngIf="gameService.currentGameValue">
+
+    <div class="replay-controls" *ngIf="isReplaying">
+        <button class="replay-btn" (click)="stepReplayBackward()" [disabled]="replayIndex === 0">
+            Previous move
+        </button>
+        <button class="replay-btn" (click)="stepReplayForward()" [disabled]="replayIndex >= replayMoves.length">
+            Next move
+        </button>
+        <span class="replay-info">Move {{ replayIndex }} / {{ replayMoves.length }}</span>
+    </div>
+
+    <app-game-board [isPlayerBoard]="false"
+                    [sessionId]="gameService.currentGameValue.sessionId || 1">
+    </app-game-board>
+
+    <app-game-board [isPlayerBoard]="true"
+                    [sessionId]="gameService.currentGameValue.sessionId || 1"
+                    (allShipsPlacedEvent)="onShipsPlaced()">
+    </app-game-board>
+</div>

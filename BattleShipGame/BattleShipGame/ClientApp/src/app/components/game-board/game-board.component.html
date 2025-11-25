@@ -1,0 +1,64 @@
+<div class="game-container">
+
+    <div class="board-row" *ngIf="!isPlayerBoard">
+        <div class="board-label">
+            Enemy Board
+        </div>
+        <div class="board">
+            <div class="row" *ngFor="let row of board; let x = index">
+                <div class="cell"
+                     *ngFor="let cell of row; let y = index"
+                     [class.ship]="cell.hasShip && isPlayerBoard"
+                     [class.hit]="cell.isHit && cell.hasShip && !cell.isSunk"
+                     [class.sunk]="cell.isSunk"
+                     [class.miss]="cell.isMiss"
+                     [attr.data-ship-type]="cell.shipType || null"
+                     (click)="cellClick(x, y)">
+                    <span *ngIf="cell.hasShip && isPlayerBoard">
+                        {{ cell.shipType }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="board-row" *ngIf="isPlayerBoard">
+        <div class="board-label">
+            Your Board
+        </div>
+        <div class="board-and-controls">
+            <div class="board">
+                <div class="row" *ngFor="let row of board; let x = index">
+                    <div class="cell"
+                         *ngFor="let cell of row; let y = index"
+                         [class.ship]="cell.hasShip && isPlayerBoard"
+                         [class.hit]="cell.isHit && cell.hasShip && !cell.isSunk"
+                         [class.sunk]="cell.isSunk"
+                         [class.miss]="cell.isMiss"
+                         [attr.data-ship-type]="cell.shipType || null"
+                         (click)="placeShip(x, y)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="ship-controls"
+                 *ngIf="!allShipsPlaced && gamePhase === 'setup'">
+                <button *ngFor="let ship of shipsToPlace"
+                        (click)="selectShip(ship)">
+                    {{ getShipTypeName(ship.type) }} ({{ ship.size }})
+                </button>
+                <button (click)="toggleRotation()">
+                    Rotate Ship ({{ isHorizontal ? 'Horizontal' : 'Vertical' }})
+                </button>
+                <button (click)="donePlacingShips()">
+                    Done Placing Ships
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="toast" *ngIf="toastMessage">
+    {{ toastMessage }}
+</div>
